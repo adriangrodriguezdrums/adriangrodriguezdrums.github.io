@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adrian Rodriguez - Professional Drummer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background-color: #0a0a0a;
+            color: #f0f0f0;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background-color: rgba(10, 10, 10, 0.95);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #1a1a1a;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #d4af37;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #f0f0f0;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #d4af37;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background-color: #d4af37;
+            transition: all 0.3s;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 6px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -6px);
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+background: linear-gradient(rgba(0, 0,
+        0, 0.7)),
+url('./MWoutdoor.png') center/cover no-repeat;background-size:
+auto
+100%;  }
+
+        .hero .hero-content {
+            margin-top: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero h1 span {
+            color: #d4af37;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 2rem;
+            color: #ccc;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background-color: #d4af37;
+            color: #0a0a0a;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 4px;
+            transition: transform 0.3s, background-color 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            background-color: #e6c34d;
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        section h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+     
+
+        /* About */
+        .about-content {
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        .about-content p {
+            margin-bottom: 1.2rem;
+            color: #ccc;
+        }
+
+        /* Live Performances */
+        .live-section {
+            text-align: center;
+        }
+
+        .live-section .btn {
+            margin-bottom: 2rem;
+        }
+
+        .live-photo {
+            max-width: 600px;
+            width: 100%;
+            border-radius: 8px;
+            margin: 0 auto;
+            display: block;
+        }
+
+        /* Original Material */
+        .original-material {
+            text-align: center;
+        }
+
+        .collage-photo {
+            max-width: 600px;
+            width: 100%;
+            border-radius: 8px;
+            margin: 0 auto;
+            display: block;
+        }
+
+        /* Music Videos */
+        .video-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        /* Services */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background-color: #1a1a1a;
+            padding: 0;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .service-card-content {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .service-card h3 {
+            color: #d4af37;
+            margin-bottom: 0.8rem;
+            font-size: 1.3rem;
+        }
+
+        .service-card p {
+            color: #ccc;
+            font-size: 0.95rem;
+        }
+
+        /* Contact */
+        .contact-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .contact-buttons a {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background-color: #1a1a1a;
+            color: #d4af37;
+            text-decoration: none;
+            border-radius: 4px;
+            border: 1px solid #d4af37;
+            transition: all 0.3s;
+        }
+
+        .contact-buttons a:hover {
+            background-color: #d4af37;
+            color: #0a0a0a;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background-color: #0a0a0a;
+            border-top: 1px solid #1a1a1a;
+            color: #666;
+            font-size: 0.85rem;
+        }
+
+        /* Mobile Navigation */
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: 60px;
+            left: 0;
+            right: 0;
+            background-color: rgba(10, 10, 10, 0.98);
+            padding: 1rem 0;
+            border-bottom: 1px solid #1a1a1a;
+            z-index: 999;
+        }
+
+        .mobile-nav.active {
+            display: block;
+        }
+
+        .mobile-nav ul {
+            list-style: none;
+            text-align: center;
+        }
+
+        .mobile-nav li {
+            margin: 0.5rem 0;
+        }
+
+        .mobile-nav a {
+            color: #f0f0f0;
+            text-decoration: none;
+            font-size: 1.1rem;
+            display: block;
+            padding: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .mobile-nav a:hover {
+            color: #d4af37;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            section h2 {
+                font-size: 2rem;
+            }
+
+            section {
+                padding: 3rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <a href="#home" class="logo">A.R.</a>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#live">Live</a></li>
+                <li><a href="#original">Original</a></li>
+                <li><a href="#videos">Videos</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Mobile Navigation Menu -->
+    <nav class="mobile-nav" id="mobile-nav">
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#live">Live</a></li>
+            <li><a href="#original">Original</a></li>
+            <li><a href="#videos">Videos</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+        <h1>Adrian <span>Rodriguez</span></h1>
+        <p>Professional Drummer Available for Touring, Recording, and Festival Performances</p>
+        <a href="#contact" class="btn">Book Now</a>
+    </section>
+
+    <!-- Solstice Backdrop -->
+    <div class="solstice-backdrop">
+        <h2></h2>
+    </div>
+
+    <!-- About -->
+    <section id="about">
+        <h2>About Me</h2>
+        <div class="about-content">
+         
+            <p>Years of experience within a wide spectrum of music ensembles:</p>
+            <p>Extensive competitive marching seasons under my belt, often in leadership positions within the drumline section.</p>
+            <p>Earning a degree in music, studying Orchestral / World percussion, and Jazz Studies at a collegiate level.</p>
+            <p>Traveling Ghana and Mali to study West African percussion and having my understanding of musical timekeeping ripped wide open.</p>
+            <p>Living and studying drums closely with locals in Havana, Cuba.</p>
+            <p>Building original projects from the ground up,  taking on a coordinatio/band manager role more often than not.</p>
+            <p>All leading to my current pursuits in playing drumset professionally in the greater west coast region.</p>
+            <p>I am able to learn material quickly, perform with energy and precision, endure unforeseen listening situations, while showcasing professionalism with every performance.</p>
+            <p>Whether you need someone to cut drums in a quick studio session for your next single, or be the anchor that can lock in and help draw the crowd for your festival slots, I deliver tight, musical performances that elevate the entire production.</p>
+            <p>I bring an open mind that cares to understand the feelings you want to convey with your compositions. I'll groove to your fan's favorite sing-alongs, watch for your cues when the feeling hits and you decide to go off script, while supporting and listening to the instrumentation within the band. And when the music calls for it, I'll be ready to bring the weight and technicality with intentionalism.</p>
+        </div>
+    </section>
+
+    <!-- Live Performances -->
+    <section id="live" class="live-section">
+        <h2>Live Performances</h2>
+        <a href="https://youtube.com/playlist?list=PLc-
+wLi9NgeGQ" target="_blank" class="btn">Watch on YouTube</a>
+      <img src="TSKblackrabbit.jpeg" alt="Live Performance" class="live-photo"
+    </section>
+<!-- Original Material --> <section id="original" class="original-material"> <h2>Original Material</h2> <a href="https://adrianrodriguezoriginalmusic.my.canva.site/adrianrodriguez" class="btn">Listen to My Music</a> <img src="originalmaterial.jpeg" alt="Original Artwork Collage" class="collage-photo"> </section>
+    <!-- Music Videos -->
+    <section id="videos">
+        <h2>Music Videos</h2>
+        <div class="video-buttons">
+            <a href="https://youtu.be/ZJFf-iaKqEI" target="_blank" class="btn">R Cade Daddies – Scorpio</a>
+            <a href="https://youtu.be/Lq3HopRpdsE" target="_blank" class="btn">Night Rooms – Trapped in Love</a>
+        </div>
+    </section>
+
+<!-- Services --> <section id="services"> <h2>Services</h2> <div class="services-grid"> <!-- Touring --> <div class="service-card"> <img src="BAC.jpeg" alt="Touring performance" class="live-photo"> <div class="service-card-content"> <h3>Touring Drummer</h3> <p>Reliable and take etiquette very seriously. I learn your set inside out to ensure consistent delivery and energy night after night.</p> </div> </div> <!-- Festival --> <div class="service-card"> <img src="tkhyellow.png" alt="Festival performance" class="live-photo"> <div class="service-card-content"> <h3>Festival Performances</h3> <p>High-impact stage presence and well versed in high level execution in front large audiences. You can count on me to deliver tight, musical performances that elevate the entire production.</p> <>/div> </div> <!-- Studio --> <div class="service-card"> <img src="kwnk.jpeg" alt="Studio session" class="live-photo"> <div class="service-card-content"> <h3>Studio Sessions</hminute I can initiate upon feedback in real time, maiintain groove and feel simultaneously, without needing 50 takes and burning through
+ your studio budget.</p> </div> </div> <!-- One-Offs --> <div class="service-card"> <img src="BorrowedTime.jpeg" alt="One-off gig" class="live-photo"> <div class="service-card-content"> <h3>One-Offs</h3> <p>Available for special events, backing work, and last-minute fill ins. *schedule permitting*. I learn material quickly, perform with energy and precision, can adapt quickly, and make sure your band gets the call back.</p> </div> </div> </div> </section>
+    </section>
+<div style="text-align: center;
+padding: 40px 20px;"> 
+<img src="music-video.jpeg"
+alt="Music video" style="max-width:
+100%; border-radius: 10px;"> </ div>
+    <!-- Contact -->
+    <section id="contact">
+        <h2>Get In Touch</h2>
+        <p style="text-align: center; color: #ccc; max-width: 600px; margin: 0 auto;">Ready to hire someone you can trust will help make your next project sound the way it feels within your whole your chest?</p>
+        <div class="contact-buttons">
+            <a href="mailto:adriangrodriguez1111@proton.me">Email</a>
+            <a href="https://instagram.com/agr.sound" target="_blank">Instagram</a>
+        </div>
+    </section>
+<div style="text-align: center;
+padding: 40px 20px;"> 
+<img src="solstice.jpeg"
+alt="Music video" style="max-width:
+100%; border-radius: 10px;"> </ div>
+<3
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Adrian Rodriguez. All Rights Reserved.</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const mobileNav = document.getElementById('mobile-nav');
+        const mobileLinks = mobileNav.querySelectorAll('a');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            mobileNav.classList.toggle('active');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                mobileNav.classList.remove('active');
+            });
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
