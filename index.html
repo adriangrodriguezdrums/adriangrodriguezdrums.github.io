@@ -133,6 +133,13 @@
             background-color: #e6c34d;
         }
 
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+        }
+
         /* Sections */
         section {
             padding: 5rem 2rem;
@@ -408,7 +415,10 @@
     <section class="hero" id="home">
         <h1>Adrian <span>Rodriguez</span></h1>
         <p>Professional Drummer Available for Touring, Recording, and Festival Performances</p>
-        <a href="#contact" class="btn">Book Now</a>
+        <div class="hero-actions">
+            <a href="#demo-reels" class="btn">Demo Reel</a>
+            <a href="#contact" class="btn">Book Now</a>
+        </div>
     </section>
 
     <!-- Demo Reels -->
