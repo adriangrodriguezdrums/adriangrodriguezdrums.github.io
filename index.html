@@ -258,22 +258,26 @@
         }
 
         .service-card-content {
-            padding: 1.5rem;
+            padding: clamp(1.25rem, 3vw, 1.75rem);
             text-align: center;
         }
 
         .service-card h3 {
             color: #d4af37;
-            margin-bottom: 0.8rem;
+            margin-bottom: 0.75rem;
             font-size: 1.3rem;
             font-weight: 650;
             letter-spacing: -0.015em;
+            line-height: 1.25;
         }
 
         .service-card p {
             color: #ccc;
             font-size: 0.95rem;
             line-height: 1.7;
+            max-width: 36ch;
+            margin: 0 auto;
+            text-wrap: pretty;
         }
 
         /* Contact */
@@ -504,7 +508,7 @@
                 <img src="tkhyellow.png" alt="Festival performance" class="live-photo">
                 <div class="service-card-content">
                     <h3>Festival Performances</h3>
-                    <p>I am an energetic performer with an entertaining stage presence and experience performing at a high level in front of large audiences. I am confident I can earn your trust and the trust of your team by delivering tight, musical performances that complement you as an artist and remain true to your vision.</p>
+                    <p>I am an energetic performer with entertaining stage presence, and I have experience performing at a high level in front of large audiences. I am confident I can earn you and your team's trust by delivering tight, musical performances that complement you as an artist and remain true to your vision.</p>
                 </div>
             </div>
 
