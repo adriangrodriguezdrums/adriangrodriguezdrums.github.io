@@ -360,6 +360,14 @@
             text-align: center;
         }
 
+        .contact-copy {
+            text-align: center;
+            color: #ccc;
+            max-width: 600px;
+            margin: 0 auto;
+            text-wrap: balance;
+        }
+
         /* Footer */
         footer {
             text-align: center;
@@ -433,6 +441,18 @@
 
             section {
                 padding: 3rem 1.5rem;
+            }
+
+            .contact-copy {
+                max-width: 20rem;
+                font-size: 1.25rem;
+                line-height: 1.45;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .contact-copy br {
+                display: none;
             }
         }
 
@@ -596,7 +616,7 @@
     <!-- Contact -->
     <section id="contact">
         <h2>Let's Connect</h2>
-        <p style="text-align: center; color: #ccc; max-width: 600px; margin: 0 auto;">Contact now to ensure your dates make it into my calendar</p>
+        <p class="contact-copy">Contact now to ensure your dates<br>make it into my calendar</p>
         <div class="contact-buttons">
             <a href="mailto:adriangrodriguez1111@proton.me">Email</a>
             <a href="https://instagram.com/agr.sound" target="_blank">Instagram</a>
